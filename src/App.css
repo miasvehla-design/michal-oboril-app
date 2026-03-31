@@ -1,0 +1,430 @@
+/* =============================
+   MICHAL OBOŘIL — BIOTECH MEETS CYBERPUNK
+   Dark theme with teal/green accents
+   ============================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #050d17;
+  --bg-card: #0b1929;
+  --bg-card-alt: #0d2035;
+  --teal: #00d4ff;
+  --green: #00ff9d;
+  --orange: #ff6b35;
+  --purple: #bd5dff;
+  --text: #c0ddef;
+  --text-dim: #6a8fa8;
+  --border: #142232;
+  --border-glow: #00d4ff44;
+  --glow-teal: 0 0 24px #00d4ff55, 0 0 60px #00d4ff22;
+  --glow-green: 0 0 24px #00ff9d44;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+}
+
+.app {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+}
+
+/* =============================
+   HERO
+   ============================= */
+.hero {
+  text-align: center;
+  padding: 60px 20px 40px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, #00d4ff0f 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-icons {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  font-size: 2.4rem;
+  margin-bottom: 24px;
+  color: var(--teal);
+}
+
+.icon-spin {
+  animation: spin 8s linear infinite;
+  color: var(--teal);
+  filter: drop-shadow(0 0 8px var(--teal));
+}
+
+.icon-spin-slow {
+  animation: spin 12s linear infinite reverse;
+  color: var(--green);
+  filter: drop-shadow(0 0 8px var(--green));
+}
+
+.icon-bounce {
+  animation: bounce 2.4s ease-in-out infinite;
+  color: var(--purple);
+  filter: drop-shadow(0 0 8px var(--purple));
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+.title {
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #e8f6ff;
+  text-shadow: var(--glow-teal);
+  line-height: 1.2;
+}
+
+.subtitle-head {
+  display: block;
+  font-size: 0.55em;
+  font-weight: 400;
+  color: var(--teal);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 6px;
+  text-shadow: none;
+}
+
+.tagline {
+  color: var(--text-dim);
+  font-size: 1.05rem;
+  margin: 14px 0 24px;
+  font-style: italic;
+}
+
+.tech-badges {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid;
+  letter-spacing: 0.04em;
+}
+
+.badge-bio  { color: var(--teal);   border-color: var(--teal);   background: #00d4ff12; }
+.badge-code { color: var(--green);  border-color: var(--green);  background: #00ff9d10; }
+.badge-ts   { color: var(--purple); border-color: var(--purple); background: #bd5dff12; }
+
+/* =============================
+   SECTIONS & CARDS
+   ============================= */
+.section {
+  margin-top: 36px;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 32px 36px;
+}
+
+.glow-card {
+  border-color: var(--border-glow);
+  box-shadow: var(--glow-teal);
+  position: relative;
+  overflow: hidden;
+}
+
+.glow-card::after {
+  content: '';
+  position: absolute;
+  top: -1px; left: -1px; right: -1px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal), var(--green), var(--purple));
+  border-radius: 14px 14px 0 0;
+}
+
+.card-icon {
+  font-size: 1.4rem;
+  color: var(--teal);
+  margin-bottom: 10px;
+}
+
+.card h2 {
+  font-size: 1.5rem;
+  color: #e0f4ff;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.cursor {
+  animation: blink 1s step-end infinite;
+  color: var(--green);
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.hantec {
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--green);
+  font-weight: 600;
+  text-shadow: var(--glow-green);
+  margin-bottom: 8px;
+}
+
+.subtitle-text {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+/* =============================
+   BIRTHDAY CARD
+   ============================= */
+.birthday-card {
+  background: linear-gradient(135deg, #0b1929 0%, #0d2035 100%);
+  border-color: #00ff9d33;
+  box-shadow: var(--glow-green);
+}
+
+.birthday-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.age-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  background: #00ff9d0e;
+  border: 2px solid #00ff9d44;
+  border-radius: 12px;
+  padding: 20px 28px;
+  text-align: center;
+}
+
+.age-number {
+  font-size: 4rem;
+  font-weight: 900;
+  color: var(--green);
+  text-shadow: var(--glow-green);
+  line-height: 1;
+}
+
+.age-unit {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.birthday-text h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--green);
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+}
+
+.birthday-text p {
+  color: var(--text);
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.milestone-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.milestone {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #0a1520;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+}
+
+.m-icon {
+  font-size: 1.1rem;
+}
+
+.milestone > span:nth-child(2) {
+  flex: 1;
+  color: var(--text);
+}
+
+.m-status {
+  font-family: monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+}
+
+.m-status.done    { color: var(--green);  background: #00ff9d15; border: 1px solid #00ff9d44; }
+.m-status.active  { color: var(--teal);   background: #00d4ff15; border: 1px solid #00d4ff44; }
+.m-status.pending { color: var(--orange); background: #ff6b3515; border: 1px solid #ff6b3544; }
+
+/* =============================
+   CHART
+   ============================= */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.3rem;
+  color: #e0f4ff;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.chart-desc {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.chart-wrapper {
+  background: #07121d;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 8px 8px;
+}
+
+.chart-note {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  text-align: right;
+}
+
+.chart-note code {
+  color: var(--teal);
+  font-size: 0.85em;
+}
+
+/* =============================
+   JOKES
+   ============================= */
+.jokes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.joke-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 22px;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.joke-card:hover {
+  border-color: var(--border-glow);
+  box-shadow: 0 0 16px #00d4ff1a;
+}
+
+.joke-q {
+  font-weight: 600;
+  color: var(--teal);
+  margin-bottom: 10px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.joke-a {
+  color: var(--text);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  padding-left: 4px;
+  border-left: 3px solid var(--green);
+}
+
+/* =============================
+   FOOTER
+   ============================= */
+.footer {
+  margin-top: 60px;
+  padding: 28px 0;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.88rem;
+}
+
+.footer-icons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  font-size: 1.3rem;
+  color: var(--teal);
+  margin-bottom: 12px;
+  opacity: 0.6;
+}
+
+.footer p + p {
+  margin-top: 6px;
+}
+
+.footer-sub code {
+  color: var(--green);
+  font-size: 0.85em;
+}
+
+/* =============================
+   RESPONSIVE
+   ============================= */
+@media (max-width: 600px) {
+  .card { padding: 22px 20px; }
+  .birthday-content { flex-direction: column; align-items: stretch; }
+  .age-display { flex-direction: row; gap: 12px; align-items: center; padding: 14px 20px; }
+  .age-number { font-size: 2.8rem; }
+  .jokes-grid { grid-template-columns: 1fr; }
+  .hero-icons { font-size: 1.8rem; }
+}
